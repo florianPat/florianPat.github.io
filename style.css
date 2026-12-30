@@ -7,6 +7,7 @@
   --board: light-dark(#ffdbe7, #4b1839);
   --chili: light-dark(#d81e2c, #ff4a4f);
   --stem: light-dark(#1d7a46, #4cc47d);
+  --eaten: light-dark(#a5101d, #ff9a9c);
   --food: light-dark(#fff6d6, #ffd766);
   --display: Unbounded, "Unbounded Fallback", sans-serif;
 }
@@ -51,7 +52,37 @@ li a { font-weight: 600; justify-self: start; overflow-wrap: anywhere; }
 #contributions li { grid-template-columns: 6rem minmax(0, 17rem) minmax(0, 1fr); }
 b { font-weight: 400; }
 time { font-variant-numeric: tabular-nums; }
-li.eaten a { color: light-dark(#a5101d, #ff9a9c); }
+li.eaten a { color: var(--eaten); }
+@media (prefers-reduced-motion: no-preference) {
+  li.eaten a {
+    position: relative;
+    background: linear-gradient(90deg, var(--eaten) 50%, var(--ink) 0) 0 / 200% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: eat .7s linear var(--wait, 0s) backwards;
+  }
+  li.eaten a::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: 2.6em;
+    height: 1.06em;
+    translate: -50% -50%;
+    background: url(chili.svg) center / contain no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    animation: crawl .7s linear var(--wait, 0s);
+  }
+}
+@keyframes eat { from { background-position: 100% 0; } }
+@keyframes crawl {
+  from { left: 0; opacity: 1; rotate: -8deg; }
+  25%, 75% { rotate: 8deg; }
+  50% { rotate: -8deg; }
+  85% { opacity: 1; }
+  to { left: 100%; opacity: 0; }
+}
 footer { padding-block: clamp(4rem, 9vw, 7rem) 3rem; }
 
 @media (max-width: 44rem) {

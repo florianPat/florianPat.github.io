@@ -20,6 +20,8 @@ let steering = false;
 let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let onScreen = true;
 let last = 0, frame = 0;
+let bites = [];
+const CRUMBS = 9;
 
 function readColors() {
   // light-dark() stays unresolved in a custom property, so a real property has to resolve it.
@@ -76,7 +78,11 @@ function draw(progress) {
     points[n - 1] = [tail[0] + (before[0] - tail[0]) * progress, tail[1] + (before[1] - tail[1]) * progress];
 
   const joined = (a, b) => Math.abs(a[0] - b[0]) <= 1.01 && Math.abs(a[1] - b[1]) <= 1.01;
-  const thickness = (i) => cell * Math.min(.78, .4 + .09 * (n - 1 - i));
+  // Every bite travels from the head to the tail as a bulge.
+  const now = performance.now();
+  bites = bites.filter((bite) => (now - bite.time) / 55 < n);
+  const bulge = (i) => bites.reduce((sum, bite) => sum + .34 * Math.exp(-(((now - bite.time) / 55 - i) ** 2)), 0);
+  const thickness = (i) => cell * (Math.min(.78, .4 + .09 * (n - 1 - i)) + Math.min(.34, bulge(i)));
   const line = (from, to, w) => {
     ctx.lineWidth = w;
     ctx.beginPath();
@@ -114,6 +120,23 @@ function draw(progress) {
     ctx.beginPath(); ctx.arc(ex + dx * cell * .05, ey + dy * cell * .05, cell * .075, 0, 7); ctx.fill();
   }
 
+  ctx.fillStyle = colors.food;
+  ctx.strokeStyle = colors.ink;
+  ctx.lineWidth = 1.5;
+  for (const bite of bites) {
+    const age = (now - bite.time) / 450;
+    if (age >= 1) continue;
+    const [x, y] = px(bite.at);
+    for (let k = 0; k < CRUMBS; k++) {
+      const angle = k / CRUMBS * 2 * Math.PI + bite.time;
+      const far = cell * (.4 + 1.3 * (1 - (1 - age) ** 3) * (k % 2 ? 1 : .65));
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(angle) * far, y + Math.sin(angle) * far, cell * .12 * (1 - age), 0, 7);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
   if (game.food) {
     const [x, y] = px(game.food);
     const repo = repos[game.next];
@@ -126,9 +149,19 @@ function draw(progress) {
   }
 }
 
+// The list is usually below the fold, so a link gets eaten when somebody can see it.
+const seen = new IntersectionObserver((entries) => {
+  entries.filter((entry) => entry.isIntersecting).forEach(({ target }, k) => {
+    target.style.setProperty("--wait", `${k * 180}ms`);
+    target.classList.add("eaten");
+    seen.unobserve(target);
+  });
+}, { threshold: 1 });
+
 function showEaten(index) {
-  if (index === 0) for (const li of items) li.classList.remove("eaten");
-  items[index].classList.add("eaten");
+  bites.push({ time: performance.now(), at: game.snake[0] });
+  if (index === 0) for (const li of items) { li.classList.remove("eaten"); li.style.removeProperty("--wait"); seen.unobserve(li); }
+  seen.observe(items[index]);
   const { name, href, year, text } = repos[index];
   const link = Object.assign(document.createElement("a"), { href, textContent: name });
   status.replaceChildren(`${year}: `, link, `. ${text}`);
