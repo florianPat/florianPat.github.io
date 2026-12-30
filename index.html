@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flo (florianPat)</title>
+<meta name="description" content="Web developer at HDNET. Builds Packlama, Lando tools and the occasional game. Started with Snake.">
+<meta name="theme-color" content="#ffc6d9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3a0f2b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="snake.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip the game</a>
+<header class="wrap">
+  <h1>Hi, I’m Flo. My first repository was a snake game.</h1>
+  <p class="lead">That was in February 2017. Since then the snake has grown: web applications, developer tools, and a Docker setup for the Mac.</p>
+</header>
+
+<section class="game" aria-label="Snake game through my repositories">
+  <canvas id="board" tabindex="0" role="img" aria-label="A chili pepper snake eats my repositories in the order I made them. The list further down has the same repositories as links."></canvas>
+  <div class="bar wrap">
+    <p id="eaten">Eat the repositories, oldest first.</p>
+    <div class="buttons">
+      <button id="steer" type="button">Steer it yourself</button>
+      <button id="pause" type="button">Pause</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+<section id="work">
+  <h2>What I’m building now</h2>
+  <article class="big">
+    <h3><a href="https://florianpat.github.io/vmm-lab/">Packlama</a></h3>
+    <p>A free Docker setup for Apple Silicon Macs. I wanted containers that start fast and see file changes at once, so I ended up patching the virtual machine, the Linux file system driver and the app around them.</p>
+    <p class="more"><a href="https://github.com/florianPat/vmm-lab">VM stack and measurements</a> <a href="https://github.com/florianPat/colima-ui">App</a> <a href="https://github.com/florianPat/virtiofs-poll">Kernel module</a></p>
+  </article>
+  <article>
+    <h3><a href="https://github.com/HDNET/lando-core">Flo’s Lando</a></h3>
+    <p>My version of Lando 3, which lives at HDNET. Services from Compose files work like Lando’s own, containers can use SSH like the host does, and database import and export are built in.</p>
+    <p class="more"><a href="https://github.com/florianPat/lando-cli-setup">Install it with one command</a></p>
+  </article>
+  <article>
+    <h3><a href="https://github.com/florianPat/jetbrains-lando">Lando for JetBrains IDEs</a></h3>
+    <p>Start, stop and configure Lando projects from PhpStorm. It reads the running containers, so it works with recipes and plain Compose services alike.</p>
+  </article>
+</section>
+
+<section id="hdnet">
+  <h2>At HDNET</h2>
+  <p>By day I’m a developer at <a href="https://www.hdnet.de/">HDNET</a>. We build websites and web applications, mostly with TYPO3 and Symfony. I also care for the parts around the code: local environments, pipelines and hosting. Some of it is public, like the Lando version above and our <a href="https://github.com/HDNET/standard">code standard</a>.</p>
+</section>
+
+<section id="contributions">
+  <h2>Contributions</h2>
+  <p>When something breaks in my daily work, I try to fix it where it broke.</p>
+  <ul>
+    <li><b>Merged</b> <a href="https://github.com/brefphp/symfony-messenger/pull/109">Bref Symfony Messenger</a> <span>Retries and the failure transport also work on AWS Lambda</span></li>
+    <li><b>Open</b> <a href="https://github.com/brefphp/symfony-messenger/pull/108">Bref Symfony Messenger</a> <span>Messages sent through SNS can be read from an SQS queue</span></li>
+    <li><b>Proposed</b> <a href="https://github.com/aws/aws-cdk/pull/31875">AWS CDK</a> <span>Bundle assets only when they changed</span></li>
+    <li><b>Merged</b> <a href="https://github.com/lando/setup-lando/pull/110">setup-lando</a> <span>The GitHub Action no longer fails when everything went fine</span></li>
+    <li><b>Merged</b> <a href="https://github.com/lando/lamp/pull/108">Lando LAMP plugin</a> <span>MySQL 8.4 starts with the current binlog setting</span></li>
+    <li><b>Merged</b> <a href="https://github.com/HDNET/standard/pull/1">HDNET Standard</a> <span>Set up the code standard like a Symfony Flex recipe</span></li>
+    <li><b>Merged</b> <a href="https://github.com/lochmueller/autoloader/pull/176">TYPO3 autoloader</a> <span>Load JSON definitions for headless sites</span></li>
+  </ul>
+</section>
+
+<section id="repos">
+  <h2>Everything the snake eats</h2>
+  <p>A selection of public repositories. The early ones are exactly as good as you would expect.</p>
+  <ol id="list">
+    <li><time>2017</time> <a href="https://github.com/florianPat/ChiliT14Snek">ChiliT14Snek</a> <span>Snake, in C++. Commit message: “Made the snake game without homework!”</span></li>
+    <li><time>2017</time> <a href="https://github.com/florianPat/Frogger">Frogger</a> <span>Crossing the road, in C++</span></li>
+    <li><time>2017</time> <a href="https://github.com/florianPat/SFMLBomberman">SFMLBomberman</a> <span>Bomberman on my own little framework</span></li>
+    <li><time>2017</time> <a href="https://github.com/florianPat/DoddleJump">DoddleJump</a> <span>Doodle Jump, spelled my way</span></li>
+    <li><time>2017</time> <a href="https://github.com/florianPat/ZeldaLike">ZeldaLike</a> <span>A Zelda-like with parts of an engine around it</span></li>
+    <li><time>2018</time> <a href="https://github.com/florianPat/2dEngine">2dEngine</a> <span>The engine gets its own repository</span></li>
+    <li><time>2018</time> <a href="https://github.com/florianPat/StepalujaFight">StepalujaFight</a> <span>Multiplayer fighting game for Android</span></li>
+    <li><time>2019</time> <a href="https://github.com/florianPat/AndroidEngine">AndroidEngine</a> <span>Framework and engine for Android, in C++</span></li>
+    <li><time>2019</time> <a href="https://github.com/florianPat/Deliverrando">Deliverrando</a> <span>A delivery service, as a TYPO3 extension</span></li>
+    <li><time>2019</time> <a href="https://github.com/florianPat/SymfonyDeliverrando">SymfonyDeliverrando</a> <span>The same again, with Symfony</span></li>
+    <li><time>2021</time> <a href="https://github.com/florianPat/ext-barcode">ext-barcode</a> <span>Barcodes for TYPO3</span></li>
+    <li><time>2021</time> <a href="https://github.com/florianPat/webgpu">webgpu</a> <span>GPU rendering in the browser, in C++</span></li>
+    <li><time>2022</time> <a href="https://github.com/florianPat/rust-stuff">rust-stuff</a> <span>Learning Rust</span></li>
+    <li><time>2022</time> <a href="https://github.com/florianPat/php-extension">php-extension</a> <span>A look inside PHP</span></li>
+    <li><time>2023</time> <a href="https://github.com/florianPat/phpunit-parallel-extension">phpunit-parallel-extension</a> <span>PHPUnit tests on threads instead of processes</span></li>
+    <li><time>2023</time> <a href="https://github.com/HDNET/lando-core">HDNET/lando-core</a> <span>My version of Lando</span></li>
+    <li><time>2024</time> <a href="https://github.com/florianPat/lando-cli-setup">lando-cli-setup</a> <span>One command to set up Lando</span></li>
+    <li><time>2026</time> <a href="https://github.com/florianPat/jetbrains-lando">jetbrains-lando</a> <span>Lando inside PhpStorm</span></li>
+    <li><time>2026</time> <a href="https://github.com/florianPat/virtiofs-poll">virtiofs-poll</a> <span>A patched Linux kernel module</span></li>
+    <li><time>2026</time> <a href="https://github.com/florianPat/vmm-lab">vmm-lab</a> <span>Packlama, Docker on the Mac</span></li>
+  </ol>
+</section>
+</main>
+<footer class="wrap">
+  <p>Built with love by <a href="https://github.com/florianPat">florianPat</a></p>
+</footer>
+</body>
+</html>
