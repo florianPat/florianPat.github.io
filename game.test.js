@@ -5,15 +5,15 @@ import { autopilot, createGame, DIRS, step, turn } from "./game.js";
 for (const [cols, rows] of [[40, 12], [11, 9]]) {
   test(`the autopilot eats every repository in order on ${cols}x${rows}`, () => {
     let seed = 7;
-    const game = createGame(cols, rows, 20, () => (seed = (seed * 16807) % 2147483647) / 2147483647);
+    const game = createGame(cols, rows, 39, () => (seed = (seed * 16807) % 2147483647) / 2147483647);
     const eaten = [];
-    for (let i = 0; i < 5000 && eaten.length < 40; i++) {
+    for (let i = 0; i < 5000 && eaten.length < 78; i++) {
       turn(game, autopilot(game));
       const index = step(game);
       if (index >= 0) eaten.push(index);
       assert.equal(new Set(game.snake.map(String)).size, game.snake.length, "the snake overlaps itself");
     }
-    const round = [...Array(20).keys()];
+    const round = [...Array(39).keys()];
     assert.deepEqual(eaten, [...round, ...round]);
   });
 }

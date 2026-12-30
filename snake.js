@@ -5,7 +5,6 @@ const ctx = canvas.getContext("2d");
 const items = [...document.querySelectorAll("#list li")];
 const repos = items.map((li) => ({
   name: li.querySelector("a").textContent,
-  href: li.querySelector("a").href,
   year: li.querySelector("time").textContent,
   text: li.querySelector("span").textContent,
 }));
@@ -143,9 +142,10 @@ function draw(progress) {
     ctx.font = `600 ${width < 600 ? 13 : 15}px Unbounded, sans-serif`;
     ctx.textAlign = "center";
     ctx.fillStyle = colors.ink;
-    const half = ctx.measureText(repo.name).width / 2 + 8;
+    const room = width - 16;
+    const half = Math.min(ctx.measureText(repo.name).width, room) / 2 + 8;
     const above = y > cell * 1.6;
-    ctx.fillText(repo.name, Math.min(Math.max(x, half), width - half), above ? y - cell * .62 : y + cell * .95);
+    ctx.fillText(repo.name, Math.min(Math.max(x, half), width - half), above ? y - cell * .62 : y + cell * .95, room);
   }
 }
 
@@ -162,8 +162,8 @@ function showEaten(index) {
   bites.push({ time: performance.now(), at: game.snake[0] });
   if (index === 0) for (const li of items) { li.classList.remove("eaten"); li.style.removeProperty("--wait"); seen.unobserve(li); }
   seen.observe(items[index]);
-  const { name, href, year, text } = repos[index];
-  const link = Object.assign(document.createElement("a"), { href, textContent: name });
+  const { year, text } = repos[index];
+  const link = items[index].querySelector("a").cloneNode(true);
   status.replaceChildren(`${year}: `, link, `. ${text}`);
 }
 

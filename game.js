@@ -39,7 +39,7 @@ export function step(game) {
   game.snake.unshift(to);
   if (!game.food || !same(to, game.food)) return -1;
   const eaten = game.next;
-  game.grow += 2;
+  game.grow++;
   game.next = (game.next + 1) % game.total;
   if (game.next === 0) game.snake.length = 4;
   placeFood(game);
